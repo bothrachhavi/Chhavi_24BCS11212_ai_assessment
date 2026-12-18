@@ -5,7 +5,7 @@ Reads daily disk/inode snapshots and JSON alert rules, evaluates four rule types
 ## Requirements
 
 - C++17 compiler
-- CMake 3.16+
+- CMake 3.16 or newer
 - No external runtime package is needed; `third_party/json.hpp` is included.
 
 ## Build and run
@@ -13,21 +13,26 @@ Reads daily disk/inode snapshots and JSON alert rules, evaluates four rule types
 ```text
 cmake -S . -B build
 cmake --build build
+ctest --test-dir build --output-on-failure
 ./build/alerts sample_data/disk_usage.csv sample_data/rules.json
 ```
 
-Windows:
+### Windows (MSVC)
+
+1. Install Visual Studio 2022 Build Tools with the **Desktop development with C++** workload. This provides the MSVC compiler and NMake.
+2. Install CMake 3.16 or newer if it is not already available.
+3. Open **Developer PowerShell for VS 2022** so `cl` and `nmake` are available.
+4. In the repository folder, configure and build:
 
 ```text
-build\Debug\alerts.exe sample_data\disk_usage.csv sample_data\rules.json
-alerts.exe --help
+cmake --version
+cmake -S . -B build-msvc -G "NMake Makefiles"
+cmake --build build-msvc
+ctest --test-dir build-msvc --output-on-failure
+build-msvc\alerts.exe sample_data\disk_usage.csv sample_data\rules.json
 ```
 
-Tests:
-
-```text
-ctest --test-dir build --output-on-failure
-```
+Use a new build folder such as `build-msvc` when switching generators; CMake caches the generator in each build folder.
 
 ## Alert types
 

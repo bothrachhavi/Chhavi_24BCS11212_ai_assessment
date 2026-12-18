@@ -1,0 +1,6 @@
+C:/Users/ASUS/Desktop/wissen/build-msvc/CMakeFiles/disk_monitor_core.dir
+C:/Users/ASUS/Desktop/wissen/build-msvc/CMakeFiles/alerts.dir
+C:/Users/ASUS/Desktop/wissen/build-msvc/CMakeFiles/alerts_tests.dir
+C:/Users/ASUS/Desktop/wissen/build-msvc/CMakeFiles/test.dir
+C:/Users/ASUS/Desktop/wissen/build-msvc/CMakeFiles/edit_cache.dir
+C:/Users/ASUS/Desktop/wissen/build-msvc/CMakeFiles/rebuild_cache.dir

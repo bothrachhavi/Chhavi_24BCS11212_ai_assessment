@@ -1,0 +1,18 @@
+Start testing: Dec 17 19:26 India Standard Time
+----------------------------------------------------------
+1/1 Testing: alerts_tests
+1/1 Test: alerts_tests
+Command: "C:/Users/ASUS/Desktop/wissen/build-msvc/alerts_tests.exe"
+Directory: C:/Users/ASUS/Desktop/wissen/build-msvc
+"alerts_tests" start time: Dec 17 19:26 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Failed.
+"alerts_tests" end time: Dec 17 19:27 India Standard Time
+"alerts_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 17 19:27 India Standard Time
