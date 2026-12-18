@@ -55,8 +55,34 @@ CSV requires `date,host,used_gb,total_gb,inode_pct`. Dates use `YYYY-MM-DD`. Rul
 
 Missing/irregular calendar dates reset daily-growth streaks. Daily growth requires exact consecutive dates. Days-to-full means exactly the latest `lookback_days` transitions and uses elapsed calendar days for irregular intervals. Duplicate host/date snapshots, over-capacity disk usage, unknown hosts, malformed input, empty rule arrays, and duplicate rule IDs are invalid. Insufficient history is a valid non-alert state. Rule IDs sort lexicographically. Floating-point boundaries use direct comparisons without an epsilon.
 
-## AI usage and development log
+## AI Usage & Development Log
 
-AI was used as an engineering assistant for architecture, implementation, tests, and presentation preparation. The project does not rely on AI at runtime.
+### AI Prompts Used
 
-**Genuine mistake observed:** an initial JSON parser implementation tried to read the rule `type` through an unnecessary lambda in a required-string expression. This could make field handling inconsistent and was corrected to direct `id`, `host`, and `type` string parsing followed by type-specific field parsing. This mistake was caught through code review before tests were completed.
+I used AI as a development assistant during the project. Some of the key prompts included:
+
+1. **Requirement Analysis:**  
+   "Analyse the Server Disk Capacity Monitor problem statement and identify the functional requirements, four alert rules, edge cases, and possible assumptions."
+
+2. **Project Architecture:**  
+   "Suggest a modular C++17 project structure for a command-line disk monitoring application using CSV input and JSON-based alert configuration."
+
+3. **Implementation Guidance:**  
+   "Help me implement the four alert rules: utilization percentage with hysteresis, consecutive daily growth, days-to-full prediction, and inode divergence."
+
+4. **Edge Case Identification:**  
+   "Identify edge cases involving unordered CSV records, multiple hosts, missing historical data, threshold boundaries, and repeated alerts."
+
+5. **Testing:**  
+   "Suggest unit and integration test cases to verify the correctness of each alert rule, including boundary conditions."
+
+6. **Code Review:**  
+   "Review the implementation for logical errors, incorrect assumptions, and potential improvements. Explain the reasoning behind each suggested change."
+
+### What AI Got Wrong and How I Fixed It
+
+AI initially suggested evaluating daily growth directly from CSV row order. I identified that input records could be unordered, so I grouped records by host, sorted them chronologically, and then calculated growth between consecutive records.
+
+### My Learning
+
+AI helped accelerate development and identify potential edge cases, but I independently reviewed the suggested logic and verified changes through testing. This helped me understand the importance of validating AI-generated solutions rather than blindly accepting them.
